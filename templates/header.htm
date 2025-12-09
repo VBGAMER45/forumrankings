@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>{$PAGE_TITLE}</title>
+	<meta name="description" content="{$PAGE_DESCRIPTION}">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{$SCRIPTURL}css/bootstrap.min.css" rel="stylesheet">
+    <link href="{$SCRIPTURL}css/plugins/metisMenu/metisMenu.min.css" rel="stylesheet">
+    <link href="{$SCRIPTURL}css/sb-admin-2.css" rel="stylesheet">
+    <link href="{$SCRIPTURL}font-awesome-4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+{literal}
+
+
+{/literal}
+{$HTML_HEADERS}
+
+
+</head>
+
+<body>
+
+
+    <div id="wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="https://www.forumrankings.net">ForumRankings.net</a>
+            </div>
+            <!-- /.navbar-header -->
+			{if ($USERINFO.is_guest == false)}
+            <ul class="nav navbar-top-links navbar-right">
+
+
+
+                <!-- /.dropdown -->
+                <li class="dropdown">
+
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+
+                    	<i>Welcome, <strong>{$USERINFO.username}</strong></i>
+                        <i class="fa fa-user fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="{$SCRIPTURL}manage/userprofile.php"><i class="fa fa-user fa-fw"></i> User Profile</a>
+                        </li>
+                        <li><a href="{$SCRIPTURL}manage/index.php"><i class="fa fa-gear fa-fw"></i> Manage Forums</a>
+                        </li>
+                        <li class="divider"></li>
+                        <li><a href="{$SCRIPTURL}logout.php"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                </li>
+                <!-- /.dropdown -->
+            </ul>
+              <!-- /.navbar-top-links -->
+	{else}
+				<ul class="nav navbar-top-links navbar-right">
+				     <li><a href="{$SCRIPTURL}register.php">Register</a></li>
+				     <li><a href="{$SCRIPTURL}login.php">Login</a></li>
+
+				</ul>
+				{/if}
+
+
+
+            <div class="navbar-default sidebar" role="navigation">
+                <div class="sidebar-nav navbar-collapse">
+                    <ul class="nav" id="side-menu">
+                        <li class="sidebar-search">
+                            <div class="input-group custom-search-form">
+                                <form method="post" action="{$SCRIPTURL}searchforums.php?action=search" name="frmsearch">
+                                <input type="text" class="form-control" name="search" placeholder="Search...">
+                                <span class="input-group-btn">
+                                <a href="javascript:document.frmsearch.submit();" class="btn btn-default">
+                                    <i class="fa fa-search"></i></a>
+                                 </span>
+                                </form>
+
+                            </div>
+                            <!-- /input-group -->
+                        </li>
+						{if ($USERINFO.is_guest == false)}
+                        <li{if ($activemanage == 1)} class="active"{/if}>
+                            <a href="#"><i class="fa fa-dashboard fa-fw"></i> Manage Sites<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="{$SCRIPTURL}manage/index.php">Forums</a>
+                                </li>
+                                <li>
+                                    <a href="{$SCRIPTURL}manage/downloads.php">Downloads</a>
+                                </li>
+                                <li>
+                                    <a href="{$SCRIPTURL}manage/contests.php">Contests</a>
+                                </li>
+                                <li>
+                                    <a href="{$SCRIPTURL}manage/userprofile.php">User Profile</a>
+                                </li>
+                            </ul>
+                        </li>
+                        {/if}
+                        <li{if ($activeforumsoftware == 1)} class="active"{/if}>
+                            <a href="#"><i class="fa fa-wrench fa-fw"></i>By Forum Software<span class="fa arrow"></span></a>
+                             <ul class="nav nav-second-level">
+
+                             	{foreach from=$forumsoftware item=software}
+							     <li{if ($software.ID_SOFTWARE == $software.ID_SOFTWARE)} class="active"{/if}>
+							         <a href="{$SCRIPTURL}software/{$software.seourl}">{$software.title}</a>
+                                </li>
+                                {/foreach}
+
+                              </ul>
+
+
+                        </li>
+                        <li{if ($activecat == 1)} class="active"{/if}>
+                            <a href="#"><i class="fa fa-sitemap fa-fw"></i> By Category<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">
+                             	{foreach from=$forumcategories item=category}
+							     <li>
+							         <a href="{$SCRIPTURL}category/{$category.seourl}">{$category.title}</a>
+                                </li>
+                                {/foreach}
+                            </ul>
+                            <!-- /.nav-second-level -->
+                        </li>
+
+                    </ul>
+                </div>
+                <!-- /.sidebar-collapse -->
+            </div>
+            <!-- /.navbar-static-side -->
+        </nav>
+
+        <!-- Page Content -->
+        <div id="page-wrapper">

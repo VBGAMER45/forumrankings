@@ -1,0 +1,12 @@
+RewriteEngine on
+RewriteBase /
+
+RewriteCond %{HTTP_HOST} ^forumrankings\.net$
+RewriteRule ^(.*) http://www.forumrankings.net/$1 [R=301]
+
+RewriteRule ^software/([\-a-zA-Z0-9_]*)/?$ ./forumsoftware.php?id=$1 [L,QSA]
+RewriteRule ^category/([\-a-zA-Z0-9_]*)/?$ ./forumcategory.php?id=$1 [L,QSA]
+
+RewriteRule ^software/([\-a-zA-Z0-9_]*)$ ./forumsoftware.php?id=$1 [NC,L]
+RewriteRule ^category/([\-a-zA-Z0-9_]*)$ ./forumcategory.php?id=$1 [NC,L]
+RewriteRule ^forums/forum([\-a-zA-Z0-9_]*)$ ./forumdetail.php?id=$1 [NC,L]

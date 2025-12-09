@@ -1,0 +1,21 @@
+
+
+
+ <div class="row">
+                <div class="col-lg-12">
+                {if ($message != '')}
+				<div class="alert alert-success">
+				{$message}
+				</div>
+{/if}
+                    <h1 class="page-header">Manage Forums</h1>
+                    {$TOOLBAR}
+{$TABLEHEADER}
+{$TABLEDATA}
+{$TABLEFOOTER}
+{$PAGING}
+
+
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>

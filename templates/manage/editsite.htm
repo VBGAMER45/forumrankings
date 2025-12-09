@@ -1,0 +1,113 @@
+ <div class="row">
+                <div class="col-lg-12">
+                    <h1 class="page-header">Edit Forum</h1>
+                </div>
+
+                <!-- /.col-lg-12 -->
+            </div>
+
+
+            <!-- /.row -->
+            <div class="row">
+            {if ($errors != '')}
+			<div class="alert alert-danger">{$errors}</div>
+{/if}
+                <div class="col-lg-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            Forum Information
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                            	<form action="{$SCRIPTURL}manage/editsite.php?action=add" method="post" role="form">
+                                <div class="col-lg-6">
+
+										<div class="form-group">
+                                            <label>Forum Title</label>
+                                            <input class="form-control" name="title" value="{$title}">
+                                        </div>
+
+                                        <div class="form-group">
+										     <label>Forum url</label>
+										     <input class="form-control" name="url" placeholder="http://wwww.myforum.com" value="{$url}">
+										     <p class="help-block">Starts with http:// or https://</p>
+										</div>
+
+                                         <div class="form-group">
+										     <label>Forum Description</label>
+										      <textarea class="form-control" rows="3" name="description">{$description}</textarea>
+                                        </div>
+
+                                         <div class="form-group">
+                                        		<input type="hidden" name="id" value="{$id}">
+                                        		<input type="submit" class="btn btn-lg btn-block btn-success" value="Edit Forum">
+                                         </div>
+                               	</div>
+
+                               	<div class="col-lg-6">
+
+ 										<div class="form-group">
+                                            <label>Forum Software</label>
+                                            <select class="form-control" name="forumsoftware">
+                      								<option value="0">Select Forum Software</option>
+                             	{foreach from=$forumsoftware item=software}
+
+							         <option value="{$software.ID_SOFTWARE}" {if ($software.selected == 1)} selected="selected"{/if}>{$software.title}</option>
+
+                                {/foreach}
+                                            </select>
+                                        </div>
+
+
+ 										<div class="form-group">
+                                            <label>Category</label>
+                                            <select class="form-control" name="category">
+                                            	<option value="0">Select Category</option>
+                             	{foreach from=$forumcategories item=category}
+							         <option value="{$category.ID_CAT}" {if ($category.selected == 1)} selected="selected"{/if}>{$category.title}</option>
+                                {/foreach}
+
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Forum Language</label>
+                                        <select class="form-control"  name="forumlanguage">
+											{foreach from=$languages key=k item=v}
+											 <option value="{$k}"{if ($forumlanguage == $k)} selected="selected" {/if}>{$v}</option>
+
+										{/foreach}</select>
+ 											</select>
+                                        </div>
+
+ 										<div class="form-group">
+                                            <label>Forum Network</label>
+                                            <select class="form-control" name="network">
+                                            	<option value="0"></option>
+                             	{foreach from=$forumnetworks item=network}
+							         <option value="{$network.ID_NETWORK}" {if ($network.selected == 1)} selected="selected"{/if}>{$network.title}</option>
+                                {/foreach}
+                                            </select>
+                                        </div>
+
+
+										<div class="form-group">
+                                            <label><input type="checkbox" name="sellads" {if ($sellads == 1)}checked="checked"{/if}> Sell Adspace?</label>
+
+
+                                        </div>
+
+
+                               	</div>
+                               	</form>
+
+
+
+
+                            </div>
+                         </div>
+
+
+                     </div>
+                  </div>
+               </div>
